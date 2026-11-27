@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Official GC ZOBO Luxury Brand Palette */
+  --color-maroon-950: #330819;
+  --color-maroon-900: #4b1028;
+  --color-maroon-800: #641b35;
+  --color-maroon-700: #7d2444;
+  --color-maroon-100: #f4e6eb;
+  --color-maroon-50: #faf3f5;
+
+  --color-gold-600: #a6823e;
+  --color-gold-500: #c6a15b;
+  --color-gold-400: #d5b676;
+  --color-gold-300: #e3c98f;
+  --color-gold-100: #f7eedb;
+
+  --color-forest-900: #112e20;
+  --color-forest-800: #173d2b;
+  --color-forest-700: #21523b;
+  --color-forest-100: #e6efe9;
+
+  --color-cream: #f8f4eb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #efe8da;
+  --color-ink: #1e171a;
+  --color-ink-muted: #5a4e52;
+  --color-border-warm: #e4dac8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

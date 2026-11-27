@@ -1,0 +1,6 @@
+{
+  "name": "GC ZOBO",
+  "description": "GC ZOBO is a premium beverage brand specializing in refreshing hibiscus flower juice (Zobo), inspired by rich African beverage heritage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
