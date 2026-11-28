@@ -6,19 +6,19 @@ interface BrandLogoProps {
 }
 
 /**
- * Luxury GC ZOBO wordmark paired with a maroon, gold, and dark forest green
- * hibiscus calyx mark suitable for headers, product packaging, and footer.
+ * Official GC ZOBO wordmark featuring the interlocking GC monogram mark
+ * matching the official GC ZOBO brand sticker.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'dark',
   size = 'md',
 }) => {
   const textColor = variant === 'light' ? 'text-[#F8F4EB]' : 'text-[#4B1028]';
-  const calyxStroke = variant === 'light' ? '#E3C98F' : '#4B1028';
-  const goldAccent = '#C6A15B';
-  const leafColor = variant === 'light' ? '#7BB08E' : '#173D2B';
+  const badgeBg = variant === 'light' ? '#330819' : '#4B1028';
+  const goldAccent = '#E3C98F';
+  const goldStroke = '#C6A15B';
 
-  const iconSize = size === 'sm' ? 24 : size === 'lg' ? 34 : 28;
+  const iconSize = size === 'sm' ? 28 : size === 'lg' ? 38 : 32;
   const textClass =
     size === 'sm'
       ? 'text-lg tracking-[0.16em]'
@@ -28,43 +28,32 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   return (
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none">
+      {/* Official Interlocking GC Gold Monogram Emblem */}
       <svg
         width={iconSize}
         height={iconSize}
-        viewBox="0 0 36 36"
+        viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         className="shrink-0"
       >
-        {/* Outer Gold Frame Accent */}
-        <circle cx="18" cy="18" r="16.5" stroke={goldAccent} strokeWidth="1" strokeOpacity="0.55" />
-        {/* Hibiscus Calyx */}
+        <circle cx="20" cy="20" r="18.5" fill={badgeBg} stroke={goldStroke} strokeWidth="1.5" />
+        {/* Stylized Serif G */}
         <path
-          d="M18 5C14.7 9.9 11 13.3 11 18.2C11 22.5 14.1 26 18 26C21.9 26 25 22.5 25 18.2C25 13.3 21.3 9.9 18 5Z"
-          stroke={calyxStroke}
-          strokeWidth="1.75"
+          d="M19.5 13.5C15.4 13.5 12.2 16.4 12.2 20.3C12.2 24.2 15.2 26.8 19 26.8C20.9 26.8 22.3 26.1 22.3 26.1V21.3H18.4"
+          stroke={goldAccent}
+          strokeWidth="2"
+          strokeLinecap="round"
           strokeLinejoin="round"
         />
+        {/* Stylized Interlocking C */}
         <path
-          d="M18 10C15.9 13.6 14 16.1 14 19C14 21.5 15.7 23.4 18 23.4C20.3 23.4 22 21.5 22 19C22 16.1 20.1 13.6 18 10Z"
-          fill={goldAccent}
-          fillOpacity="0.22"
-        />
-        <path
-          d="M18 11.5V24"
-          stroke={goldAccent}
-          strokeWidth="1.5"
+          d="M27.8 15.4C26.5 14.1 24.8 13.5 23 13.5C19.6 13.5 17.2 16.3 17.2 20.1C17.2 23.9 19.8 26.8 23.4 26.8C25.2 26.8 26.8 26 27.9 24.7"
+          stroke={goldStroke}
+          strokeWidth="2"
           strokeLinecap="round"
         />
-        {/* Dark Forest Green Calyx Base */}
-        <path
-          d="M11.8 25.2C13.7 28 15.9 29.4 18 29.4C20.1 29.4 22.3 28 24.2 25.2"
-          stroke={leafColor}
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-        <circle cx="18" cy="11.2" r="1.4" fill={goldAccent} />
       </svg>
       <span className={`font-display font-semibold uppercase leading-none ${textClass} ${textColor}`}>
         GC ZOBO

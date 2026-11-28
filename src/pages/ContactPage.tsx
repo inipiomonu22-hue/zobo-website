@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, MessageCircle } from 'lucide-react';
+import { Check, Copy, Mail, MessageCircle } from 'lucide-react';
 import { brandConfig } from '../config/brandConfig';
 import { usePageMeta } from '../context/RouterContext';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
@@ -13,8 +13,8 @@ interface EnquiryFormState {
 
 export const ContactPage: React.FC = () => {
   usePageMeta(
-    'Contact GC ZOBO – Customer Care & WhatsApp Enquiries',
-    'Connect with GC ZOBO Customer Care on WhatsApp (+27 74 076 7068) for orders, event enquiries, and product questions.'
+    'Contact GC ZOBO – Customer Care, Email & WhatsApp Enquiries',
+    'Connect with GC ZOBO Customer Care on WhatsApp (+27 74 076 7068) or email supermeemikhaeel@gmail.com for orders and enquiries.'
   );
 
   const directChatUrl = buildWhatsAppUrl(brandConfig.whatsapp.generalEnquiryMessage);
@@ -88,44 +88,75 @@ export const ContactPage: React.FC = () => {
             Contact &amp; Customer Care
           </h1>
           <p className="text-base text-[#F8F4EB]/90 max-w-2xl leading-relaxed">
-            Reach our WhatsApp desk directly for bottle orders, bulk or event enquiries, or customer feedback.
+            Reach our WhatsApp desk or email directly for bottle orders, bulk or event enquiries, or customer feedback.
           </p>
         </div>
       </section>
 
       <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          {/* Left Column: Prominent GC ZOBO CUSTOMER CARE WhatsApp Section */}
+          {/* Left Column: Prominent GC ZOBO CUSTOMER CARE WhatsApp & Sticker Email */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-[#4B1028] text-[#F8F4EB] border-2 border-[#C6A15B] rounded-xl p-7 sm:p-9 shadow-lg">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E3C98F] mb-2">
                 GC ZOBO CUSTOMER CARE
               </p>
               <h2 className="font-display text-3xl font-semibold text-white mb-4">
-                Direct WhatsApp Concierge
+                Direct WhatsApp &amp; Email
               </h2>
               <p className="text-sm text-[#F8F4EB]/90 leading-relaxed mb-6">
-                For fast bottle orders, product questions, and hospitality enquiries, chat directly with our team on WhatsApp.
+                For fast bottle orders, product questions, and hospitality enquiries, chat directly with our team on WhatsApp or write to our official email.
               </p>
 
-              <div className="p-4 rounded-lg bg-[#330819] border border-[#C6A15B]/50 mb-6">
-                <span className="block text-xs uppercase tracking-[0.12em] text-[#E3C98F] mb-1">
-                  Official WhatsApp Number
-                </span>
-                <p className="text-xl font-bold text-white tabular-nums">
-                  WhatsApp: {brandConfig.whatsapp.displayNumber}
-                </p>
+              <div className="space-y-3 mb-6">
+                <div className="p-4 rounded-lg bg-[#330819] border border-[#C6A15B]/50">
+                  <span className="block text-xs uppercase tracking-[0.12em] text-[#E3C98F] mb-1">
+                    Official WhatsApp Number
+                  </span>
+                  <p className="text-xl font-bold text-white tabular-nums">
+                    WhatsApp: {brandConfig.whatsapp.displayNumber}
+                  </p>
+                </div>
+
+                {brandConfig.contact.email && (
+                  <div className="p-4 rounded-lg bg-[#330819] border border-[#C6A15B]/50 flex items-center gap-3">
+                    <Mail className="w-5 h-5 text-[#E3C98F] shrink-0" />
+                    <div className="min-w-0">
+                      <span className="block text-xs uppercase tracking-[0.12em] text-[#E3C98F]">
+                        Official Email Address
+                      </span>
+                      <a
+                        href={`mailto:${brandConfig.contact.email}`}
+                        className="text-base font-semibold text-white hover:text-[#E3C98F] underline decoration-[#C6A15B]/60 underline-offset-4 break-all"
+                      >
+                        {brandConfig.contact.email}
+                      </a>
+                    </div>
+                  </div>
+                )}
               </div>
 
-              <a
-                href={directChatUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#F8F4EB] bg-[#173D2B] hover:bg-[#112E20] border border-[#C6A15B] rounded-md transition-colors"
-              >
-                <MessageCircle className="w-4 h-4 text-[#E3C98F]" />
-                <span>Chat With Us on WhatsApp</span>
-              </a>
+              <div className="space-y-3">
+                <a
+                  href={directChatUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#F8F4EB] bg-[#173D2B] hover:bg-[#112E20] border border-[#C6A15B] rounded-md transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#E3C98F]" />
+                  <span>Chat With Us on WhatsApp</span>
+                </a>
+
+                {brandConfig.contact.email && (
+                  <a
+                    href={`mailto:${brandConfig.contact.email}?subject=${encodeURIComponent('GC ZOBO Enquiry')}`}
+                    className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#4B1028] bg-[#E3C98F] hover:bg-[#C6A15B] border border-[#E3C98F] rounded-md transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Email {brandConfig.contact.email}</span>
+                  </a>
+                )}
+              </div>
             </div>
 
             <div className="bg-white border border-[#E4DAC8] rounded-xl p-6 sm:p-7">

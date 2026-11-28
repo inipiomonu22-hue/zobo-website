@@ -56,10 +56,20 @@ export interface CustomerOrderDetails {
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Glass Servings' | 'Bottles & Carafes' | 'Botanicals & Pouring';
+  category: 'Glass Servings' | 'Bottles & Lineup' | 'Lifestyle & Fruit';
   caption: string;
   src: string;
   alt: string;
+}
+
+export interface VideoAdItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  durationLabel: string;
+  videoSrc: string;
+  posterSrc: string;
+  caption: string;
 }
 
 export interface CustomerReview {
@@ -75,8 +85,10 @@ export interface CustomerReview {
 export interface BrandConfig {
   brandName: string;
   tagline: string;
+  subline: string;
   currencyCode: 'ZAR';
   currencySymbol: 'R';
+  officialStickerPath: string;
   whatsapp: {
     number: string;
     displayNumber: string;

@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Check, MessageCircle, MessageSquarePlus, Sparkles } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { SafeImage } from '../components/SafeImage';
+import { VideoAdsSection } from '../components/VideoAdsSection';
 import { brandConfig, OFFICIAL_BOTTLE_TIERS } from '../config/brandConfig';
 import { usePageMeta, useRouter } from '../context/RouterContext';
 import { GALLERY_ITEMS, PRODUCTS, VERIFIED_REVIEWS } from '../data/products';
@@ -10,33 +11,33 @@ import { buildWhatsAppUrl, formatPrice } from '../utils/whatsapp';
 const WHY_PILLARS = [
   {
     number: '01',
-    title: 'A Distinctive Hibiscus-Based Beverage',
+    title: '0g Added Sugar · 100% Fruit-Sweetened',
     description:
-      'Centred on the bold ruby hue, crisp floral tartness, and unmistakable botanical character of steeped hibiscus calyces.',
+      'Crafted with filtered water, dried hibiscus calyces, red apple juice concentrate, red grape juice concentrate, date paste, and natural spices.',
   },
   {
     number: '02',
     title: 'A Refreshing Drinking Experience',
     description:
-      'Crafted to be served chilled over clear ice—delivering clean, vibrant refreshment for everyday moments and shared tables.',
+      'Keep refrigerated and serve thoroughly chilled over clear ice for a vibrant ruby pour and crisp tangy finish.',
   },
   {
     number: '03',
-    title: 'African Beverage Heritage',
+    title: 'West African Zobo Heritage',
     description:
-      'Inspired by generations of African Zobo preparation, honouring a time-tested drink of warmth, culture, and hospitality.',
+      'Inspired by the beloved West African hibiscus flower drink—honouring a time-tested beverage of warmth and hospitality.',
   },
   {
     number: '04',
-    title: 'Attractive Product Presentation',
+    title: '100% Vegan & Gluten-Free',
     description:
-      'Designed with international bottling and glassware standards so every pour feels thoughtful and visually refined.',
+      'Plant-based and naturally vibrant, bottled cleanly in 200ml, 350ml, and 500ml sizes carrying our official burgundy and gold seal.',
   },
   {
     number: '05',
-    title: 'Built Around Taste & Experience',
+    title: 'Built Around Taste & Presentation',
     description:
-      'Every detail—from colour clarity to chilled serving style—focuses on flavour harmony and memorable enjoyment.',
+      'Every detail—from deep crimson clarity to chilled bottle and glass styling—focuses on natural refreshment.',
   },
 ];
 
@@ -45,7 +46,7 @@ export const HomePage: React.FC = () => {
 
   usePageMeta(
     'GC ZOBO – The Taste of African Refreshment',
-    'Discover the refreshing richness of hibiscus flower juice with GC ZOBO. Available in 200ml (R20.00), 350ml (R30.00), and 500ml (R50.00) bottles.'
+    'Discover GC ZOBO Premium Hibiscus Fruit Infusion. Available in 200ml (R20.00), 350ml (R30.00), and 500ml (R50.00) bottles. Order on WhatsApp +27 74 076 7068.'
   );
 
   const featuredProducts = PRODUCTS.filter((p) => p.featured).slice(0, 3);
@@ -63,7 +64,7 @@ export const HomePage: React.FC = () => {
               <div className="flex items-center gap-3 mb-5">
                 <span className="h-[1px] w-8 bg-[#C6A15B]" aria-hidden="true" />
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E3C98F]">
-                  Hibiscus Flower Beverage
+                  Premium Hibiscus Fruit Infusion
                 </span>
               </div>
 
@@ -120,14 +121,14 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Hero Photography Column */}
+            {/* Branded Hero Bottle + Glass Photography Column */}
             <div className="lg:col-span-6">
-              <div className="relative h-full min-h-[340px] sm:min-h-[440px] lg:min-h-[540px] rounded-xl overflow-hidden bg-[#330819] border border-[#C6A15B]/70 shadow-2xl">
+              <div className="relative h-full min-h-[340px] sm:min-h-[440px] lg:min-h-[540px] rounded-xl overflow-hidden bg-[#330819] border border-[#C6A15B]/75 shadow-2xl">
                 <SafeImage
-                  src="/src/assets/images/hero_zobo_glass_1795815590036.jpg"
-                  alt="Chilled deep ruby-red hibiscus flower juice in a crystal stemmed glass garnished with fresh crimson hibiscus petals"
+                  src="/src/assets/images/zobo_hero_collection_1795852168920.jpg"
+                  alt="Chilled sealed GC ZOBO bottles with official brand stickers standing beside a GC ZOBO branded crystal glass, hibiscus flowers, red apples, and grapes"
                   loading="eager"
-                  fallbackTitle="GC ZOBO Chilled Hibiscus Pour"
+                  fallbackTitle="GC ZOBO Branded Bottles & Glass"
                   className="w-full h-full lg:h-full object-cover"
                 />
               </div>
@@ -136,40 +137,40 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* B. BRAND INTRODUCTION */}
+      {/* B. OFFICIAL BRAND LABEL & INTRODUCTION */}
       <section className="bg-white border-b border-[#E4DAC8]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
-            <div className="lg:col-span-5 order-2 lg:order-1">
-              <div className="h-full min-h-[300px] rounded-xl overflow-hidden bg-[#F8F4EB] border border-[#C6A15B]/50">
+            <div className="lg:col-span-6 order-2 lg:order-1">
+              <div className="h-full rounded-xl overflow-hidden bg-[#4B1028] border-2 border-[#C6A15B] shadow-md flex items-center justify-center">
                 <SafeImage
-                  src="/src/assets/images/product_zobo_carafe_1795815589883.jpg"
-                  alt="Clear glass bottle and pouring carafe filled with deep burgundy hibiscus flower juice surrounded by dried crimson hibiscus calyces"
-                  fallbackTitle="GC ZOBO Glass Presentation"
-                  className="w-full h-full lg:h-full object-cover"
+                  src={brandConfig.officialStickerPath}
+                  alt="Official GC ZOBO Premium Hibiscus Fruit Infusion brand label showing logo, story of Zobo, ingredients, and contact details"
+                  fallbackTitle="Official GC ZOBO Brand Sticker"
+                  className="w-full h-full object-cover"
                 />
               </div>
             </div>
 
-            <div className="lg:col-span-7 order-1 lg:order-2 flex flex-col justify-center">
+            <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-center">
               <div className="flex items-center gap-3 mb-3">
                 <span className="h-[1px] w-7 bg-[#C6A15B]" aria-hidden="true" />
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#173D2B]">
-                  The Brand Introduction
+                  Official Brand Identity
                 </p>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#4B1028] leading-[1.12] mb-6">
                 MORE THAN JUST A DRINK. IT&apos;S THE GC ZOBO EXPERIENCE.
               </h2>
-              <div className="space-y-4 text-base text-[#5A4E52] leading-relaxed max-w-2xl">
+              <div className="space-y-4 text-base text-[#5A4E52] leading-relaxed">
                 <p>
-                  GC ZOBO celebrates the unmistakable colour, crisp floral character, and cultural warmth of hibiscus flower juice. Across African homes and celebrations, Zobo has long stood as a symbol of welcome—poured cold for guests, shared around dining tables, and enjoyed for its vibrant taste.
+                  Zobo is a beloved West African drink made from dried hibiscus flowers known for its vibrant ruby color and tangy refreshing taste. GC ZOBO is our modern take—bringing authentic heritage and refined packaging together.
                 </p>
                 <p>
-                  Our brand honours that heritage with refined beverage presentation and rich ruby clarity, offering chilled 200ml, 350ml, and 500ml bottles crafted for everyday refreshment and hosted gatherings alike.
+                  Every bottle carries our official burgundy and gold seal, crafted with filtered water, dried hibiscus calyces, red apple juice concentrate, red grape juice concentrate, date paste, and natural spices—with 0g added sugar.
                 </p>
               </div>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-5">
                 <button
                   type="button"
                   onClick={() => navigate('/about')}
@@ -178,13 +179,21 @@ export const HomePage: React.FC = () => {
                   <span>Read About GC ZOBO</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/products')}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#173D2B] hover:text-[#4B1028] underline decoration-[#C6A15B] underline-offset-4 cursor-pointer"
+                >
+                  <span>Shop Bottled Range</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* C. FEATURED PRODUCTS WITH OFFICIAL ZAR PRICING */}
+      {/* C. FEATURED PRODUCTS + 200ml / 350ml / 500ml COMPARISON */}
       <section className="bg-[#F8F4EB] border-b border-[#E4DAC8]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -196,7 +205,7 @@ export const HomePage: React.FC = () => {
                 </p>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#4B1028] leading-tight">
-                Signature Hibiscus Beverages
+                Branded Bottles &amp; Serving Presentations
               </h2>
             </div>
             <button
@@ -209,26 +218,48 @@ export const HomePage: React.FC = () => {
             </button>
           </div>
 
-          {/* Official Bottle Size & ZAR Pricing Bar */}
-          <div className="mb-10 p-5 bg-[#4B1028] text-[#F8F4EB] border border-[#C6A15B]/70 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E3C98F] mb-1">
-                Official GC ZOBO Bottle Pricing (ZAR)
-              </p>
-              <p className="text-sm text-[#F8F4EB]/90">
-                Select your preferred bottle size on any beverage below to add to cart or order directly via WhatsApp.
-              </p>
+          {/* Official Bottle Size Visual Comparison Card */}
+          <div className="mb-12 bg-[#4B1028] text-[#F8F4EB] border-2 border-[#C6A15B] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-6 aspect-[4/3] lg:aspect-auto bg-[#330819]">
+              <SafeImage
+                src="/src/assets/images/zobo_bottle_lineup_1795852165506.jpg"
+                alt="GC ZOBO 200ml, 350ml, and 500ml sealed branded bottles side by side"
+                fallbackTitle="200ml · 350ml · 500ml Bottle Lineup"
+                className="w-full h-full object-cover"
+              />
             </div>
-            <div className="flex flex-wrap items-center gap-4 text-sm font-semibold tabular-nums shrink-0">
-              <span className="px-3.5 py-1.5 rounded-md bg-[#641B35] border border-[#C6A15B]/50 text-[#E3C98F]">
-                200ml · R20.00
-              </span>
-              <span className="px-3.5 py-1.5 rounded-md bg-[#641B35] border border-[#C6A15B]/50 text-[#E3C98F]">
-                350ml · R30.00
-              </span>
-              <span className="px-3.5 py-1.5 rounded-md bg-[#641B35] border border-[#C6A15B]/50 text-[#E3C98F]">
-                500ml · R50.00
-              </span>
+            <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E3C98F] mb-2">
+                Official Bottle Size Comparison (ZAR)
+              </p>
+              <h3 className="font-display text-3xl font-semibold text-white mb-4">
+                Three Sizes. One Signature Infusion.
+              </h3>
+              <p className="text-sm text-[#F8F4EB]/85 leading-relaxed mb-6">
+                Every GC ZOBO bottle carries our official label and is available across three convenient chilled bottle sizes.
+              </p>
+              <div className="grid grid-cols-3 gap-3 tabular-nums mb-6">
+                <div className="p-3.5 rounded-lg bg-[#641B35] border border-[#C6A15B]/55 text-center">
+                  <span className="block text-xs text-[#E3C98F]">200ml</span>
+                  <span className="block text-lg font-bold text-white mt-0.5">R20.00</span>
+                </div>
+                <div className="p-3.5 rounded-lg bg-[#641B35] border border-[#C6A15B]/55 text-center">
+                  <span className="block text-xs text-[#E3C98F]">350ml</span>
+                  <span className="block text-lg font-bold text-white mt-0.5">R30.00</span>
+                </div>
+                <div className="p-3.5 rounded-lg bg-[#641B35] border border-[#C6A15B]/55 text-center">
+                  <span className="block text-xs text-[#E3C98F]">500ml</span>
+                  <span className="block text-lg font-bold text-white mt-0.5">R50.00</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/products')}
+                className="w-fit inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#4B1028] bg-[#E3C98F] hover:bg-[#C6A15B] rounded-md transition-colors cursor-pointer"
+              >
+                <span>Choose Your Bottles</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
 
@@ -240,18 +271,21 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* D. WHY CHOOSE GC ZOBO? */}
+      {/* D. PROMOTIONAL VIDEO REELS */}
+      <VideoAdsSection />
+
+      {/* E. WHY CHOOSE GC ZOBO? */}
       <section id="why-gc-zobo" className="bg-white border-b border-[#E4DAC8] scroll-mt-20">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
           <div className="max-w-2xl mb-12">
             <div className="flex items-center gap-3 mb-3">
               <span className="h-[1px] w-7 bg-[#C6A15B]" aria-hidden="true" />
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#173D2B]">
-                Why Choose GC ZOBO
+                Goodness In Every Sip
               </p>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#4B1028] leading-[1.12]">
-              Designed Around Taste, Heritage &amp; Presentation
+              Why Choose GC ZOBO?
             </h2>
           </div>
 
@@ -279,13 +313,13 @@ export const HomePage: React.FC = () => {
             <div className="p-7 bg-[#173D2B] text-[#F8F4EB] border border-[#C6A15B]/70 rounded-xl flex flex-col justify-between">
               <div>
                 <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#E3C98F] mb-3">
-                  Order Directly
+                  Stay Refreshed Naturally
                 </span>
                 <h3 className="font-display text-2xl font-semibold text-white mb-3 leading-snug">
-                  Crafted for Everyday &amp; Hosted Moments
+                  Order Directly on WhatsApp
                 </h3>
                 <p className="text-sm text-[#F8F4EB]/85 leading-relaxed mb-6">
-                  Select 200ml, 350ml, or 500ml bottles and send your order directly to GC ZOBO via WhatsApp.
+                  Select 200ml (R20.00), 350ml (R30.00), or 500ml (R50.00) bottles and send your order directly to {brandConfig.whatsapp.displayNumber}.
                 </p>
               </div>
               <a
@@ -302,7 +336,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* E. BRAND STORY */}
+      {/* F. BRAND STORY */}
       <section className="bg-[#EFE8DA] border-b border-[#E4DAC8]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
@@ -310,7 +344,7 @@ export const HomePage: React.FC = () => {
               <div className="flex items-center gap-3 mb-3">
                 <span className="h-[1px] w-7 bg-[#C6A15B]" aria-hidden="true" />
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4B1028]">
-                  Our Cultural Roots
+                  The Story of Zobo
                 </p>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#4B1028] leading-[1.1] mb-6">
@@ -318,25 +352,25 @@ export const HomePage: React.FC = () => {
               </h2>
               <div className="space-y-4 text-base text-[#5A4E52] leading-relaxed">
                 <p>
-                  Across West Africa and the wider continent, hibiscus flower juice—widely known as Zobo—holds a cherished place at family meals, festive occasions, and warm social gatherings. Steeped from sun-dried crimson hibiscus calyces, its deep ruby colour and bright, refreshing tang are instantly recognizable.
+                  Zobo is a beloved West African drink made from dried hibiscus flowers known for its vibrant ruby color and tangy refreshing taste. Across family meals, celebrations, and welcoming tables, it stands as a cherished expression of hospitality.
                 </p>
                 <p>
-                  GC ZOBO carries this familiar beverage tradition forward with contemporary poise—creating a welcoming hibiscus drink experience designed for modern tables and international audiences everywhere.
+                  GC ZOBO is our modern take—combining dried hibiscus calyces with red apple and red grape concentrates, date paste, and natural spices in refined bottles ready for modern tables everywhere.
                 </p>
               </div>
 
               <ul className="mt-7 space-y-2.5 text-sm text-[#1E171A]">
                 <li className="flex items-center gap-2.5">
                   <Check className="w-4 h-4 text-[#173D2B] shrink-0" />
-                  <span>Celebrates traditional hibiscus sabdariffa beverage culture</span>
+                  <span>0g Added Sugar — 100% fruit-sweetened</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Check className="w-4 h-4 text-[#173D2B] shrink-0" />
-                  <span>Elevated bottle, carafe, and chilled glassware presentation</span>
+                  <span>100% Vegan &amp; Gluten-Free botanical infusion</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Check className="w-4 h-4 text-[#173D2B] shrink-0" />
-                  <span>Focused purely on taste, clarity, and hospitality</span>
+                  <span>Keep refrigerated — best served chilled over ice</span>
                 </li>
               </ul>
             </div>
@@ -344,9 +378,9 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-6">
               <div className="h-full min-h-[320px] rounded-xl overflow-hidden bg-white border border-[#C6A15B]/60">
                 <SafeImage
-                  src="/src/assets/images/story_hibiscus_harvest_1795815591681.jpg"
-                  alt="Sun-dried deep crimson hibiscus calyces in a woven basket beside a glass pitcher of brewed Zobo"
-                  fallbackTitle="Hibiscus Calyces & Brewed Zobo"
+                  src="/src/assets/images/zobo_lifestyle_serve_1795852167631.jpg"
+                  alt="Sealed GC ZOBO branded bottles and gold-branded crystal glass styled with hibiscus blossoms, apples, dark grapes, and dates"
+                  fallbackTitle="GC ZOBO Collection & Botanicals"
                   className="w-full h-full lg:h-full object-cover"
                 />
               </div>
@@ -355,7 +389,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* F. PRODUCT GALLERY PREVIEW */}
+      {/* G. PRODUCT GALLERY PREVIEW */}
       <section className="bg-white border-b border-[#E4DAC8]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -367,7 +401,7 @@ export const HomePage: React.FC = () => {
                 </p>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#4B1028]">
-                Pouring Scenes &amp; Beverage Styling
+                Branded Bottles, Glasses &amp; Lifestyle
               </h2>
             </div>
             <button
@@ -408,7 +442,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* G. CUSTOMER REVIEWS (VERIFIED INVITATION) */}
+      {/* H. CUSTOMER REVIEWS (VERIFIED INVITATION) */}
       <section className="bg-[#F8F4EB] border-b border-[#E4DAC8]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-20">
           <div className="max-w-3xl mx-auto text-center">
@@ -442,17 +476,17 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* H. LUXURY CALL TO ACTION */}
+      {/* I. LUXURY CALL TO ACTION */}
       <section className="bg-gradient-to-r from-[#4B1028] via-[#641B35] to-[#4B1028] text-[#F8F4EB]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E3C98F] mb-3">
-            Taste &amp; Hospitality
+            Stay Refreshed Naturally
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-semibold text-white mb-5">
             READY TO EXPERIENCE GC ZOBO?
           </h2>
           <p className="text-base text-[#F8F4EB]/90 max-w-xl mx-auto mb-9 leading-relaxed">
-            Explore our chilled hibiscus blends in 200ml (R20.00), 350ml (R30.00), and 500ml (R50.00) bottles or place an order directly on WhatsApp.
+            Order chilled 200ml (R20.00), 350ml (R30.00), and 500ml (R50.00) bottles of GC ZOBO directly on WhatsApp.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button

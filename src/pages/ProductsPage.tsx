@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
+import { SafeImage } from '../components/SafeImage';
 import { OFFICIAL_BOTTLE_TIERS } from '../config/brandConfig';
 import { usePageMeta } from '../context/RouterContext';
 import { PRODUCTS } from '../data/products';
@@ -20,8 +21,8 @@ const CATEGORIES: CategoryFilter[] = [
 
 export const ProductsPage: React.FC = () => {
   usePageMeta(
-    'Our Products – GC ZOBO Hibiscus Beverage Catalogue (ZAR)',
-    'Browse GC ZOBO hibiscus flower beverages in 200ml (R20.00), 350ml (R30.00), and 500ml (R50.00) bottles. Add to cart or order directly via WhatsApp.'
+    'Our Products – GC ZOBO Branded Bottles & ZAR Pricing',
+    'Browse GC ZOBO branded bottles in 200ml (R20.00), 350ml (R30.00), and 500ml (R50.00). Add to cart or order directly via WhatsApp.'
   );
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -51,41 +52,57 @@ export const ProductsPage: React.FC = () => {
 
   return (
     <div className="bg-[#F8F4EB] min-h-[70vh]">
-      {/* Deep Maroon Header Band */}
+      {/* Deep Maroon Header Band with Bottle Lineup Comparison */}
       <section className="bg-[#4B1028] text-[#F8F4EB] border-b-2 border-[#C6A15B]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-16">
-          <div className="flex items-center gap-3 mb-2">
-            <span className="h-[1px] w-7 bg-[#C6A15B]" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E3C98F]">
-              GC ZOBO Catalogue
-            </p>
-          </div>
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold text-white leading-tight mb-4">
-            Our Hibiscus Beverages
-          </h1>
-          <p className="text-base text-[#F8F4EB]/90 max-w-2xl leading-relaxed mb-7">
-            Choose your preferred blend and bottle size below. Add multiple bottles to your cart or order instantly via WhatsApp.
-          </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="h-[1px] w-7 bg-[#C6A15B]" aria-hidden="true" />
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E3C98F]">
+                  GC ZOBO Catalogue
+                </p>
+              </div>
+              <h1 className="font-display text-4xl sm:text-5xl font-semibold text-white leading-tight mb-4">
+                Official Branded Bottles &amp; Blends
+              </h1>
+              <p className="text-base text-[#F8F4EB]/90 max-w-2xl leading-relaxed mb-7">
+                Every bottle carries the official GC ZOBO burgundy and gold label. Select your preferred bottle size to add to your cart or order directly via WhatsApp.
+              </p>
 
-          {/* Fixed Official Bottle Tier Summary */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl">
-            <div className="p-4 bg-[#641B35] border border-[#C6A15B]/60 rounded-lg flex items-center justify-between">
-              <span className="text-sm font-medium text-[#F8F4EB]">200ml bottle</span>
-              <span className="text-lg font-bold tabular-nums text-[#E3C98F]">
-                {formatPrice(OFFICIAL_BOTTLE_TIERS.SMALL_200ML.price)}
-              </span>
+              {/* Fixed Official Bottle Tier Summary */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-2xl">
+                <div className="p-4 bg-[#641B35] border border-[#C6A15B]/65 rounded-lg flex items-center justify-between">
+                  <span className="text-sm font-medium text-[#F8F4EB]">200ml bottle</span>
+                  <span className="text-lg font-bold tabular-nums text-[#E3C98F]">
+                    {formatPrice(OFFICIAL_BOTTLE_TIERS.SMALL_200ML.price)}
+                  </span>
+                </div>
+                <div className="p-4 bg-[#641B35] border border-[#C6A15B]/65 rounded-lg flex items-center justify-between">
+                  <span className="text-sm font-medium text-[#F8F4EB]">350ml bottle</span>
+                  <span className="text-lg font-bold tabular-nums text-[#E3C98F]">
+                    {formatPrice(OFFICIAL_BOTTLE_TIERS.MEDIUM_350ML.price)}
+                  </span>
+                </div>
+                <div className="p-4 bg-[#641B35] border border-[#C6A15B]/65 rounded-lg flex items-center justify-between">
+                  <span className="text-sm font-medium text-[#F8F4EB]">500ml bottle</span>
+                  <span className="text-lg font-bold tabular-nums text-[#E3C98F]">
+                    {formatPrice(OFFICIAL_BOTTLE_TIERS.LARGE_500ML.price)}
+                  </span>
+                </div>
+              </div>
             </div>
-            <div className="p-4 bg-[#641B35] border border-[#C6A15B]/60 rounded-lg flex items-center justify-between">
-              <span className="text-sm font-medium text-[#F8F4EB]">350ml bottle</span>
-              <span className="text-lg font-bold tabular-nums text-[#E3C98F]">
-                {formatPrice(OFFICIAL_BOTTLE_TIERS.MEDIUM_350ML.price)}
-              </span>
-            </div>
-            <div className="p-4 bg-[#641B35] border border-[#C6A15B]/60 rounded-lg flex items-center justify-between">
-              <span className="text-sm font-medium text-[#F8F4EB]">500ml bottle</span>
-              <span className="text-lg font-bold tabular-nums text-[#E3C98F]">
-                {formatPrice(OFFICIAL_BOTTLE_TIERS.LARGE_500ML.price)}
-              </span>
+
+            <div className="lg:col-span-5">
+              <div className="aspect-[4/3] rounded-xl overflow-hidden border border-[#C6A15B]/75 bg-[#330819] shadow-lg">
+                <SafeImage
+                  src="/src/assets/images/zobo_bottle_lineup_1795852165506.jpg"
+                  alt="GC ZOBO 200ml, 350ml, and 500ml sealed branded bottles side by side"
+                  loading="eager"
+                  fallbackTitle="200ml · 350ml · 500ml GC ZOBO Bottles"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>

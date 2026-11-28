@@ -1,31 +1,35 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, Play, X } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
 import { usePageMeta } from '../context/RouterContext';
-import { GALLERY_ITEMS } from '../data/products';
+import { GALLERY_ITEMS, VIDEO_ADS } from '../data/products';
 
-type GalleryFilter = 'All' | 'Glass Servings' | 'Bottles & Carafes' | 'Botanicals & Pouring';
+type GalleryFilter = 'All' | 'Bottles & Lineup' | 'Glass Servings' | 'Lifestyle & Fruit' | 'Video Ads';
 
 const GALLERY_FILTERS: GalleryFilter[] = [
   'All',
+  'Bottles & Lineup',
   'Glass Servings',
-  'Bottles & Carafes',
-  'Botanicals & Pouring',
+  'Lifestyle & Fruit',
+  'Video Ads',
 ];
 
 export const GalleryPage: React.FC = () => {
   usePageMeta(
-    'Gallery – GC ZOBO Hibiscus Beverage Photography',
-    'View hibiscus flowers, chilled Zobo glass servings, pouring scenes, and bottle presentation from GC ZOBO.'
+    'Gallery & Video Ads – GC ZOBO Hibiscus Beverage Photography',
+    'View official GC ZOBO branded bottles, logo-etched glass servings, lifestyle photography, and promotional video reels.'
   );
 
   const [activeFilter, setActiveFilter] = useState<GalleryFilter>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filteredItems = useMemo(() => {
+    if (activeFilter === 'Video Ads') return [];
     if (activeFilter === 'All') return GALLERY_ITEMS;
     return GALLERY_ITEMS.filter((item) => item.category === activeFilter);
   }, [activeFilter]);
+
+  const showVideos = activeFilter === 'All' || activeFilter === 'Video Ads';
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -59,19 +63,19 @@ export const GalleryPage: React.FC = () => {
           <div className="flex items-center gap-3 mb-2">
             <span className="h-[1px] w-7 bg-[#C6A15B]" aria-hidden="true" />
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E3C98F]">
-              Visual Gallery
+              Visual Gallery &amp; Video Ads
             </p>
           </div>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold text-white leading-tight mb-4">
-            Hibiscus Colour, Craft &amp; Presentation
+            Branded Photography &amp; Motion Reels
           </h1>
           <p className="text-base text-[#F8F4EB]/90 max-w-2xl leading-relaxed">
-            Explore chilled hibiscus glass servings, botanical calyces, pouring scenes, and bottle styling celebrating the refined look of GC ZOBO.
+            Explore official GC ZOBO branded bottles, gold-branded glass servings, fruit styling, and promotional short video ads.
           </p>
         </div>
       </section>
 
-      {/* Filter Bar & Responsive Image Grid */}
+      {/* Filter Bar & Responsive Image/Video Grid */}
       <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-10 pb-20">
         <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#EFE8DA] border border-[#E4DAC8] rounded-lg w-fit mb-9">
           {GALLERY_FILTERS.map((filter) => {
@@ -96,44 +100,101 @@ export const GalleryPage: React.FC = () => {
           })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {filteredItems.map((item, idx) => (
-            <figure
-              key={item.id}
-              className="group bg-white border border-[#E4DAC8] hover:border-[#C6A15B] rounded-xl overflow-hidden flex flex-col transition-colors"
-            >
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(idx)}
-                aria-label={`View larger photo: ${item.title}`}
-                className="relative aspect-[4/3] w-full overflow-hidden bg-[#EFE8DA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] cursor-pointer"
+        {/* Branded Photography Grid */}
+        {filteredItems.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-14">
+            {filteredItems.map((item, idx) => (
+              <figure
+                key={item.id}
+                className="group bg-white border border-[#E4DAC8] hover:border-[#C6A15B] rounded-xl overflow-hidden flex flex-col transition-colors"
               >
-                <SafeImage
-                  src={item.src}
-                  alt={item.alt}
-                  fallbackTitle={item.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-                <span className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-[#4B1028]/85 border border-[#C6A15B] text-[#E3C98F] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                  <Maximize2 className="w-4 h-4" />
-                </span>
-              </button>
-              <figcaption className="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-[#173D2B] mb-1">
-                    {item.category}
-                  </p>
-                  <h2 className="font-display text-2xl font-semibold text-[#4B1028] mb-1.5">
-                    {item.title}
-                  </h2>
-                  <p className="text-sm text-[#5A4E52] leading-relaxed">
-                    {item.caption}
-                  </p>
-                </div>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  aria-label={`View larger photo: ${item.title}`}
+                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#EFE8DA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] cursor-pointer"
+                >
+                  <SafeImage
+                    src={item.src}
+                    alt={item.alt}
+                    fallbackTitle={item.title}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-[#4B1028]/85 border border-[#C6A15B] text-[#E3C98F] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                    <Maximize2 className="w-4 h-4" />
+                  </span>
+                </button>
+                <figcaption className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <p className="text-xs font-semibold text-[#173D2B] mb-1">
+                      {item.category}
+                    </p>
+                    <h2 className="font-display text-2xl font-semibold text-[#4B1028] mb-1.5">
+                      {item.title}
+                    </h2>
+                    <p className="text-sm text-[#5A4E52] leading-relaxed">
+                      {item.caption}
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
+        {/* Short Promotional Video Ads */}
+        {showVideos && (
+          <div>
+            <div className="mb-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#173D2B] mb-2">
+                Promotional Video Ads
+              </p>
+              <h2 className="font-display text-3xl font-semibold text-[#4B1028]">
+                GC ZOBO Short Commercial Reels
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              {VIDEO_ADS.map((ad) => (
+                <article
+                  key={ad.id}
+                  className="bg-[#4B1028] text-[#F8F4EB] border border-[#C6A15B]/70 rounded-xl overflow-hidden flex flex-col"
+                >
+                  <div className="aspect-video bg-black border-b border-[#C6A15B]/45">
+                    <video
+                      controls
+                      playsInline
+                      muted
+                      loop
+                      preload="metadata"
+                      poster={ad.posterSrc}
+                      aria-label={ad.title}
+                      className="w-full h-full object-cover"
+                    >
+                      <source src={ad.videoSrc} type="video/mp4" />
+                      Your browser does not support HTML5 video playback.
+                    </video>
+                  </div>
+                  <div className="p-5">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#E3C98F] mb-1.5">
+                      <span className="inline-flex items-center gap-1.5 font-medium">
+                        <Play className="w-3 h-3" />
+                        <span>{ad.durationLabel}</span>
+                      </span>
+                      <span className="text-[#F8F4EB]/75">{ad.subtitle}</span>
+                    </div>
+                    <h3 className="font-display text-2xl font-semibold text-white mb-1.5">
+                      {ad.title}
+                    </h3>
+                    <p className="text-sm text-[#F8F4EB]/85 leading-relaxed">
+                      {ad.caption}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Lightbox Modal */}

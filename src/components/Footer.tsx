@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle } from 'lucide-react';
+import { Mail, MessageCircle } from 'lucide-react';
 import { brandConfig } from '../config/brandConfig';
 import { useRouter } from '../context/RouterContext';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
@@ -30,7 +30,7 @@ export const Footer: React.FC = () => {
               &ldquo;{brandConfig.tagline}&rdquo;
             </p>
             <p className="text-sm text-[#F8F4EB]/85 leading-relaxed max-w-sm">
-              Refreshing hibiscus flower juice inspired by African beverage heritage, thoughtfully crafted and presented in chilled 200ml, 350ml, and 500ml bottles.
+              Premium Hibiscus Fruit Infusion made from dried hibiscus calyces, red apple &amp; grape concentrates, date paste, and natural spices. Stay Refreshed Naturally.
             </p>
           </div>
 
@@ -89,13 +89,26 @@ export const Footer: React.FC = () => {
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E3C98F] mb-4">
               Customer Contact
             </h3>
-            <div className="p-5 bg-[#173D2B] border border-[#C6A15B]/60 rounded-xl">
-              <p className="text-xs uppercase tracking-[0.12em] text-[#E3C98F] mb-1">
-                WhatsApp Ordering &amp; Care
-              </p>
-              <p className="text-base font-semibold text-white tabular-nums mb-4">
-                WhatsApp: {brandConfig.whatsapp.displayNumber}
-              </p>
+            <div className="p-5 bg-[#173D2B] border border-[#C6A15B]/60 rounded-xl space-y-3">
+              <div>
+                <p className="text-xs uppercase tracking-[0.12em] text-[#E3C98F] mb-0.5">
+                  WhatsApp Ordering &amp; Care
+                </p>
+                <p className="text-base font-semibold text-white tabular-nums">
+                  WhatsApp: {brandConfig.whatsapp.displayNumber}
+                </p>
+              </div>
+              {brandConfig.contact.email && (
+                <div className="flex items-center gap-2 text-xs text-[#F8F4EB]/90">
+                  <Mail className="w-3.5 h-3.5 text-[#E3C98F] shrink-0" />
+                  <a
+                    href={`mailto:${brandConfig.contact.email}`}
+                    className="hover:text-[#E3C98F] truncate"
+                  >
+                    {brandConfig.contact.email}
+                  </a>
+                </div>
+              )}
               <a
                 href={whatsappEnquiryUrl}
                 target="_blank"

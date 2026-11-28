@@ -4,8 +4,8 @@ import type { BrandConfig, ProductOption } from '../types';
  * ============================================================================
  * GC ZOBO — CENTRAL BRAND, PRICING & WHATSAPP CONFIGURATION
  * ============================================================================
- * Single source of truth for GC ZOBO South African Rand (ZAR) bottle pricing
- * and official WhatsApp ordering integration.
+ * Official GC ZOBO South African Rand (ZAR) bottle pricing, contact details
+ * matching the official brand sticker, and WhatsApp ordering integration.
  */
 
 export const OFFICIAL_BOTTLE_TIERS = {
@@ -55,8 +55,10 @@ export function createOfficialBottleOptions(prefix: string): ProductOption[] {
 export const brandConfig: BrandConfig = {
   brandName: 'GC ZOBO',
   tagline: 'The Taste of African Refreshment.',
+  subline: 'Premium Hibiscus Fruit Infusion · Stay Refreshed Naturally',
   currencyCode: 'ZAR',
   currencySymbol: 'R',
+  officialStickerPath: '/src/assets/images/gc_zobo_official_sticker.jpg',
 
   whatsapp: {
     number: '27740767068',
@@ -70,7 +72,7 @@ export const brandConfig: BrandConfig = {
 
   contact: {
     phone: '',
-    email: '',
+    email: 'supermeemikhaeel@gmail.com',
     address: '',
     businessHours: '',
   },
